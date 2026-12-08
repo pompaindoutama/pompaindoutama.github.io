@@ -1,2 +1,2 @@
 # Pompa
-Penjualan Dan Perbaikan Pompa Air
+Penjualan dan Perbaikan Pompa Air
