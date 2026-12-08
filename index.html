@@ -83,6 +83,85 @@ footer{background:linear-gradient(135deg,var(--biru3),var(--biru));color:#fff;pa
 .copy-footer{font-size:11px;opacity:.8;margin-top:15px;border-top:1px solid rgba(255,255,255,.2);padding-top:12px;font-weight:600}
 #toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(100px);background:#222;color:#fff;padding:12px 20px;border-radius:10px;font-size:13px;opacity:0;transition:.3s;z-index:10000;font-weight:800}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* === RESPONSIF ALA MARKETPLACE - TAMBAHAN, TIDAK MENGUBAH CODE LAMA === */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden}
+img{max-width:100%;height:auto}
+.wrapper{width:100%;max-width:1280px;margin:0 auto}
+.container{width:100%;max-width:1280px;margin:0 auto}
+/* Header & topbar fleksibel */
+header{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+.topbar{width:100%;max-width:1280px;margin:0 auto;flex-wrap:nowrap}
+.topbar .search{min-width:0}
+.search input{width:100%;min-width:0}
+/* Kartu: gambar rasio tetap, tidak gepeng di semua layar */
+.card img{aspect-ratio:4/3;height:auto;min-height:120px}
+.isi-card{min-width:0}
+.nama{overflow-wrap:anywhere;word-break:break-word}
+.harga{overflow-wrap:anywhere}
+/* Popup tetap di dalam layar */
+.popup-menu{max-width:min(320px,88vw)}
+.box-info-toko,.box-spek,.box-pesan{width:min(500px,calc(100vw - 32px))}
+.popup-info,.popup-spek,.popup-pesan{padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-right))}
+/* PC / laptop besar */
+@media(min-width:1100px){
+  .container{grid-template-columns:repeat(5,1fr);gap:18px;padding:22px}
+  .nama-toko{font-size:26px}
+  .card img{min-height:180px}
+}
+/* Laptop / tablet landscape */
+@media(min-width:769px) and (max-width:1099px){
+  .container{grid-template-columns:repeat(4,1fr);gap:16px;padding:20px}
+  .card img{min-height:160px}
+}
+/* Tablet portrait - ala Tokopedia/Lazada */
+@media(min-width:601px) and (max-width:768px){
+  .container{grid-template-columns:repeat(3,1fr);gap:14px;padding:16px}
+  .nama-toko{font-size:20px}
+  .sub{font-size:11px}
+  .card img{min-height:140px}
+  .harga{font-size:17px}
+}
+/* HP besar - 2 kolom rapat seperti marketplace */
+@media(max-width:600px){
+  .container{grid-template-columns:repeat(2,1fr);gap:10px;padding:10px}
+  header{padding:10px 10px}
+  .nama-toko{font-size:17px;letter-spacing:.3px;line-height:1.2}
+  .sub{font-size:10px}
+  .topbar{gap:6px;padding:10px}
+  .btn-icon,.btn-mode{width:42px;height:42px}
+  .search input{padding:11px 12px;font-size:13px;border-width:2px}
+  .card{border-width:2px}
+  .card img{padding:6px;min-height:120px}
+  .isi-card{padding:10px}
+  .nama{font-size:12.5px;line-height:1.35}
+  .harga{font-size:15.5px}
+  .coret{font-size:11px}
+  .lencana{font-size:9px;padding:3px 6px}
+  .btn-beli{padding:9px}
+  .btn-beli button{padding:11px;font-size:13px}
+  .btn-spek{font-size:9px}
+  footer{padding:22px 12px}
+}
+/* HP kecil */
+@media(max-width:380px){
+  .container{gap:8px;padding:8px}
+  .nama-toko{font-size:15px}
+  .card img{min-height:105px}
+  .isi-card{padding:8px}
+  .nama{font-size:12px}
+  .harga{font-size:14.5px}
+  .btn-beli button{font-size:12px;padding:10px}
+}
+/* HP sangat kecil */
+@media(max-width:320px){
+  .container{grid-template-columns:repeat(2,1fr);gap:6px;padding:6px}
+  .topbar{gap:4px;padding:8px}
+  .btn-icon,.btn-mode{width:38px;height:38px}
+  .search input{font-size:12px;padding:10px}
+  .nama-toko{font-size:14px}
+}
 </style>
 </head>
 <body>
