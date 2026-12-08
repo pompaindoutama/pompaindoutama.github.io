@@ -304,7 +304,28 @@ function tutupPesan(e){if(!e||e.target.id==="popupPesan"){document.getElementByI
 function salinDana(){if(navigator.clipboard){navigator.clipboard.writeText(DANA_ADMIN).then(()=>toast('Nomor DANA disalin')).catch(()=>toast('Nomor DANA: '+DANA_ADMIN))}else toast('Nomor DANA: '+DANA_ADMIN)}
 function normalisasiWA(wa){let n=wa.replace(/\D/g,'');if(n.startsWith('0'))n='62'+n.slice(1);if(n.startsWith('8'))n='62'+n;return n}
 function kirimWA(){let nama=document.getElementById("namaPembeli").value.trim();let alamat=document.getElementById("alamatPembeli").value.trim();let waRaw=document.getElementById("waPembeli").value.trim();if(!nama||!alamat||!waRaw){toast("Lengkapi semua data dulu!");return}let wa=normalisasiWA(waRaw);if(wa.length<11||wa.length>15){toast("Nomor WhatsApp tidak valid!");return}let pesan=`Halo Admin Pompa Indo Utama\n\nFORM PEMESAN\n\nNama: ${nama}\nAlamat: ${alamat}\nWA: ${wa}\n\n━━━━━━━━━━\n\nPRODUK: ${produkAktif.nama}\nHarga Promo: ${formatRupiah(produkAktif.harga)}\nHarga Normal: ${formatRupiah(produkAktif.pl)}\n\nPEMBAYARAN DANA: ${DANA_ADMIN}\nOngkir diinformasikan berdasarkan alamat. Terima kasih.`;window.open(`https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(pesan)}`,'_blank');tutupPesan();toast("Pesanan dikirim ke WhatsApp Admin!")}
-function renderProduk(list){let box=document.getElementById("container");if(list.length==0){box.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:50px;color:#999;font-weight:700">Produk tidak ditemukan</div>';return}box.innerHTML=list.map(p=>`<div class="card"><img loading="lazy" decoding="async" src="${p.gambar}" alt="${p.nama}" onerror="this.onerror=null;this.src='${p.gambar.replace('images/','')}'"><div class="isi-card"><div class="nama">${p.nama}</div><div class="btn-spek" onclick="bukaSpek(${p.id})">Lihat Spesifikasi</div><div class="harga">${formatRupiah(p.harga)}</div><div class="coret">${formatRupiah(p.coret)}</div><div class="lencana">HEMAT ${p.diskon}%</div></div><div class="btn-beli"><button onclick="bukaPesan(${p.id})">Beli Sekarang</button></div></div>`).join('')}
+
+// === FALLBACK GAMBAR LOKAL BERANTAI - TANPA PLACEHOLDER / TANPA URL LUAR ===
+function gambarGagal(img, gambarUtama){
+  // Daftar file lokal yang dicoba berurutan, semua di dalam repo GitHub:
+  // 1. images/wasser-xxx.jpg  2. wasser-xxx.jpg (root)  3. images/wasser-default.jpg  4. wasser-default.jpg
+  var daftar = [gambarUtama, gambarUtama.replace('images/',''), 'images/wasser-default.jpg', 'wasser-default.jpg'];
+  var idx = parseInt(img.dataset.coba || '0', 10);
+  // Tandai sudah mencoba yang ke-berapa, supaya tidak mengulang file yang sama / tidak looping
+  img.dataset.coba = String(idx + 1);
+  if (idx < daftar.length) {
+    var berikutnya = daftar[idx];
+    // Jika file berikutnya sama dengan yang baru saja gagal, lewati ke berikutnya
+    if (berikutnya === img.getAttribute('src')) { img.dataset.coba = String(idx + 1); gambarGagal(img, gambarUtama); return; }
+    img.src = berikutnya;
+  } else {
+    // Semua file lokal sudah dicoba & tidak ada: matikan onerror agar tidak looping,
+    // sembunyikan kotak gambar yang rusak, tapi kartu produk tetap tampil lengkap.
+    img.onerror = null;
+    img.style.display = 'none';
+  }
+}
+function renderProduk(list){let box=document.getElementById("container");if(list.length==0){box.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:50px;color:#999;font-weight:700">Produk tidak ditemukan</div>';return}box.innerHTML=list.map(p=>`<div class="card"><img loading="lazy" decoding="async" src="${p.gambar}" alt="${p.nama}" onerror="gambarGagal(this,\'${p.gambar}\')"><div class="isi-card"><div class="nama">${p.nama}</div><div class="btn-spek" onclick="bukaSpek(${p.id})">Lihat Spesifikasi</div><div class="harga">${formatRupiah(p.harga)}</div><div class="coret">${formatRupiah(p.coret)}</div><div class="lencana">HEMAT ${p.diskon}%</div></div><div class="btn-beli"><button onclick="bukaPesan(${p.id})">Beli Sekarang</button></div></div>`).join('')}
 function filterKat(k,e){katAktif=k;document.querySelectorAll(".kat").forEach(c=>c.classList.remove("aktif"));e.target.classList.add("aktif");cariProduk();tutupMenu();toast('Kategori: '+k)}
 function cariProduk(){let kw=document.getElementById("cari").value.toLowerCase();let list=katAktif==="SEMUA"?dataProduk:dataProduk.filter(p=>p.kat===katAktif);if(kw)list=list.filter(p=>(p.nama+" "+p.desc+" "+p.kat).toLowerCase().includes(kw));renderProduk(list)}
 renderProduk(dataProduk);
