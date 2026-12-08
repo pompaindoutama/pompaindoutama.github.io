@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>POMPA INDO UTAMA - Wasserpump Resmi</title>
+<style>
+:root{--biru:#0A1A9A;--biru2:#1E2BB5;--biru3:#05135A;--merah:#FF0000;--kuning:#FFEB3B;--teks:#111}
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:#f5f7fa;color:var(--teks);font-weight:500;display:flex;flex-direction:column;min-height:100vh}
+body.gelap{background:#0A0A0F;color:#fff}
+header{position:sticky;top:0;z-index:100;background:linear-gradient(135deg,var(--biru),var(--biru2));color:#fff;padding:14px 12px;box-shadow:0 4px 20px rgba(10,26,154,.45)}
+.wrap-logo{display:flex;align-items:center;justify-content:center;gap:10px}
+.nama-toko{font-size:24px;font-weight:900;letter-spacing:1px;text-shadow:0 2px 5px rgba(0,0,0,.6)}
+.sub{font-size:12px;text-align:center;opacity:.95;margin-top:2px;font-weight:600}
+.topbar{display:flex;gap:8px;padding:12px;align-items:center}
+.btn-icon{width:46px;height:46px;border:none;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid var(--merah);flex-shrink:0}
+.btn-icon svg{width:26px;height:26px;fill:var(--merah)}
+.btn-mode{width:46px;height:46px;border:none;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid rgba(255,255,255,.3);flex-shrink:0}
+.btn-mode svg{width:28px;height:28px;fill:#FFD700}
+.search{flex:1;position:relative}
+.search input{width:100%;padding:13px 16px;border-radius:14px;border:3px solid var(--merah);background:#fff;font-size:14px;outline:none;font-weight:800;color:#000}
+.search input::placeholder{color:#0A1A9A;font-weight:700;opacity:.7}
+body.gelap .search input{background:#1A1A24;border-color:#FF1744;color:#E8E8ED}
+.overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:9998;display:none}
+.overlay.aktif{display:block}
+.popup-menu{position:fixed;top:0;left:-100%;width:80%;max-width:320px;height:100vh;background:#000;z-index:9999;transition:.3s;overflow-y:auto;border-right:4px solid var(--merah);outline:3px solid var(--kuning);outline-offset:3px;border-radius:0 20px 20px 0}
+.popup-menu.aktif{left:0}
+.judul-menu{color:#FFD700;font-size:18px;font-weight:900;padding:20px;text-align:center;border-bottom:2px solid #333}
+.list-menu{padding:15px;display:flex;flex-direction:column;gap:10px}
+.kat{padding:14px 16px;color:#fff !important;border-radius:15px;font-size:13px;cursor:pointer;border:3px solid #fff;font-weight:900;text-shadow:none;text-align:center;display:flex;align-items:center;justify-content:center;min-height:50px}
+.kat:nth-child(1){background:#FF0000}.kat:nth-child(2){background:#FF6600}.kat:nth-child(3){background:#FFD000;color:#000 !important}.kat:nth-child(4){background:#00C853}.kat:nth-child(5){background:#0091EA}.kat:nth-child(6){background:#6200EA}.kat:nth-child(7){background:#FF4081}.kat:nth-child(8){background:#FF3D00}.kat:nth-child(9){background:#651FFF}
+.kat.aktif{border:3px solid #FFD700;box-shadow:0 0 20px rgba(255,215,0,.8)}
+.btn-close{position:absolute;top:15px;right:15px;width:35px;height:35px;border:none;border-radius:50%;background:#FF1744;color:#fff;font-size:20px;font-weight:900;cursor:pointer}
+.wrapper{flex:1;display:flex;flex-direction:column}
+.container{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:20px;flex:1}
+@media(max-width:600px){.container{grid-template-columns:repeat(2,1fr);gap:12px;padding:16px}}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.08);display:flex;flex-direction:column;border:3px solid var(--merah);outline:2px solid var(--kuning);outline-offset:2px}
+body.gelap .card{background:#14141E;border-color:#FF1744;outline-color:#FFD700}
+.card img{width:100%;height:180px;object-fit:contain;background:#fff;padding:8px}
+.isi-card{padding:12px;flex:1}
+.nama{font-weight:900;font-size:14px;line-height:1.4;margin-bottom:8px;color:#000}
+body.gelap .nama{color:#fff}
+.btn-spek{font-size:9px;background:var(--merah);color:#fff;padding:5px 8px;border-radius:6px;font-weight:900;cursor:pointer;display:inline-block;margin-bottom:8px;border:2px solid #CC0000}
+.harga{color:var(--biru);font-size:18px;font-weight:900;margin-top:4px}
+.coret{font-size:12px;text-decoration:line-through;color:#777;font-weight:600}
+.lencana{display:inline-block;background:#1b5e20;color:#fff;font-size:10px;padding:4px 8px;border-radius:6px;margin-top:6px;font-weight:900}
+.btn-beli{padding:12px}
+.btn-beli button{width:100%;padding:12px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--biru),var(--biru2));color:#fff;font-weight:900;cursor:pointer;font-size:14px}
+.popup-info,.popup-spek,.popup-pesan{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.8);z-index:10004;display:none;align-items:center;justify-content:center;padding:20px}
+.popup-info.aktif,.popup-spek.aktif,.popup-pesan.aktif{display:flex}
+.box-info-toko,.box-spek,.box-pesan{background:#fff;border-radius:20px;max-width:500px;width:100%;max-height:90vh;overflow-y:auto}
+body.gelap .box-info-toko,body.gelap .box-spek,body.gelap .box-pesan{background:#14141E;color:#fff}
+.header-info,.header-spek,.header-pesan{color:#fff;padding:18px 50px 18px 18px;text-align:center;font-size:17px;font-weight:900;border-radius:16px 16px 0 0;position:relative}
+.header-info{background:linear-gradient(135deg,var(--merah),#D50000)}
+.header-spek{background:linear-gradient(135deg,var(--biru),var(--biru2));position:sticky;top:0}
+.header-pesan{background:linear-gradient(135deg,#25D366,#128C7E)}
+.btn-close-info{position:absolute;top:12px;right:12px;width:36px;height:36px;border:none;border-radius:50%;background:#000;color:#fff;font-size:22px;font-weight:900;cursor:pointer}
+.isi-info,.isi-spek,.isi-pesan{padding:20px;font-size:13px;line-height:2}
+.btn-tlp-wa{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;font-size:14px;font-weight:900;cursor:pointer;margin-top:15px}
+.judul-seksi{font-size:15px;font-weight:900;color:var(--biru);margin-top:15px;margin-bottom:8px;border-left:4px solid var(--merah);padding-left:8px}
+.tabel-spek{width:100%;border-collapse:collapse;margin-bottom:15px;font-size:13px}
+.tabel-spek td{padding:8px 10px;border-bottom:1px solid #e0e0e0;font-weight:600}
+.tabel-spek td:first-child{color:#666;width:40%;font-weight:700}
+.deskripsi{font-size:13px;line-height:1.7;text-align:justify;margin-bottom:15px}
+.list-keunggulan{list-style:none;padding:0}
+.list-keunggulan li{padding:8px 0;font-size:13px;font-weight:600}
+.list-keunggulan li:before{content:"✅  ";font-size:16px}
+.btn-kembali{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--merah),#D50000);color:#fff;font-size:14px;font-weight:900;cursor:pointer;margin-top:15px}
+.input-form{width:100%;padding:12px;border-radius:10px;border:2px solid #ddd;font-size:13px;margin-bottom:12px;font-weight:600;font-family:inherit}
+.input-form:focus{outline:none;border-color:#25D366}
+.box-produk{background:#f0f9ff;border:2px solid #0A1A9A;border-radius:12px;padding:12px;margin:12px 0;font-weight:700}
+.box-dana{background:#EFF6FF;border:3px solid #0284C7;border-radius:12px;padding:14px;margin:12px 0;font-weight:700}
+.nomor-dana{font-size:22px;font-weight:900;color:#0A1A9A;letter-spacing:1px}
+.btn-salin-dana{margin-top:8px;width:100%;padding:10px;border:none;border-radius:10px;background:#0284C7;color:#fff;font-weight:900;cursor:pointer}
+.btn-wa{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;font-size:14px;font-weight:900;cursor:pointer;margin-top:8px}
+.btn-batal{width:100%;padding:12px;border-radius:12px;font-size:13px;font-weight:900;cursor:pointer;margin-top:8px;border:2px solid #999;background:#fff;color:#666}
+footer{background:linear-gradient(135deg,var(--biru3),var(--biru));color:#fff;padding:28px 15px;margin-top:auto}
+.isi-footer{max-width:600px;margin:0 auto;text-align:center}
+.logo-footer{font-size:20px;font-weight:900;margin-bottom:8px}
+.kontak-footer{font-size:13px;font-weight:700;margin:6px 0}
+.kontak-footer a{color:#00ff88;text-decoration:none}
+.copy-footer{font-size:11px;opacity:.8;margin-top:15px;border-top:1px solid rgba(255,255,255,.2);padding-top:12px;font-weight:600}
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(100px);background:#222;color:#fff;padding:12px 20px;border-radius:10px;font-size:13px;opacity:0;transition:.3s;z-index:10000;font-weight:800}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header><div class="wrap-logo"><button class="btn-mode" onclick="toggleMode()"><svg id="iconSiang" viewBox="0 0 24 24"><path d="M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7Z"/></svg><svg id="iconMalam" viewBox="0 0 24 24" style="display:none"><path d="M17.75,4.09L15.22,6.03L16.13,9.09L13.5,7.28L10.87,9.09L11.78,6.03L9.25,4.09L12.44,4L13.5,1L14.56,4L17.75,4.09Z"/></svg></button><div><div class="nama-toko">POMPA INDO UTAMA</div><div class="sub">Layanan Online 24 Jam - Wasserpump</div></div></div></header>
+<div class="topbar"><button class="btn-icon" onclick="bukaMenu()"><svg viewBox="0 0 24 24"><path d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z"/></svg></button><div class="search"><input id="cari" onkeyup="cariProduk()" placeholder="CARI POMPA DISINI..."></div><button class="btn-icon" onclick="bukaInfo()"><svg viewBox="0 0 24 24"><path d="M20,2H4A2,2 0 0,0 2,4V22L6,18H20A2,2 0 0,0 22,16V4A2,2 0 0,0 20,2Z"/></svg></button></div>
+<div class="overlay" id="overlay" onclick="tutupMenu()"></div>
+<div class="popup-menu" id="popupMenu"><button class="btn-close" onclick="tutupMenu()">x</button><div class="judul-menu">PILIH KATEGORI</div><div class="list-menu" id="listMenu"></div></div>
+<div class="popup-info" id="popupInfo" onclick="tutupInfo(event)"><div class="box-info-toko" onclick="event.stopPropagation()"><div class="header-info">Terima kasih telah mengunjungi toko kami.<button class="btn-close-info" onclick="tutupInfo()">x</button></div><div class="isi-info"><p>Jaminan Semua Produk Baru dan Original</p><p>✅ Ready Stock, harga promo sudah diskon langsung dari Harga Normal.</p><p>✅ Garansi resmi sesuai ketentuan pabrik.</p><p>⚠ Silakan konfirmasi harga dan stok sebelum pembayaran.</p><p>⚠ POMPA INDO UTAMA hanya menggunakan WA resmi di website.</p><button class="btn-tlp-wa" onclick="bukaMenu();tutupInfo()">LIHAT MENU PRODUK</button></div></div></div>
+<div class="popup-spek" id="popupSpek" onclick="tutupSpek(event)"><div class="box-spek" onclick="event.stopPropagation()"><div class="header-spek">SPESIFIKASI PRODUK</div><div class="isi-spek" id="isiSpekDinamis"></div></div></div>
+<div class="popup-pesan" id="popupPesan" onclick="tutupPesan(event)"><div class="box-pesan" onclick="event.stopPropagation()"><div class="header-pesan">FORM PEMESAN</div><div class="isi-pesan">Silakan lengkapi data berikut:<input type="text" class="input-form" id="namaPembeli" placeholder="Nama Lengkap" required><textarea class="input-form" id="alamatPembeli" placeholder="Alamat Lengkap" rows="3" required></textarea><input type="tel" class="input-form" id="waPembeli" placeholder="Nomor WhatsApp, contoh 0812xxxx" required><div class="box-produk">PRODUK YANG DIPESAN<br><b id="namaProdukPesan">-</b><br><br>Harga Produk<br><b id="hargaProdukPesan" style="font-size:16px;color:var(--biru)">-</b><br><br>Ongkos kirim diinformasikan berdasarkan alamat tujuan.</div><div class="box-dana"><b style="color:#0284C7">PEMBAYARAN VIA DANA</b><br>Transfer ke DANA resmi, lalu kirim bukti via WhatsApp:<div class="nomor-dana">081573960016</div><button type="button" class="btn-salin-dana" onclick="salinDana()">SALIN NOMOR DANA</button></div><button class="btn-wa" onclick="kirimWA()">KIRIM PESAN VIA WHATSAPP</button><button class="btn-batal" onclick="tutupPesan()">BATAL</button></div></div></div>
+<div class="wrapper"><div class="container" id="container"></div><footer><div class="isi-footer"><div class="logo-footer">POMPA INDO UTAMA</div><div class="kontak-footer">WA: <a href="https://wa.me/6281573960016" target="_blank">081573960016</a> - 24 Jam</div><div class="kontak-footer">Harga Khusus Akhir Tahun 2026<b> Official Seller: Jl.Condet Raya No.10 jakarta Timur</b></div><div class="copy-footer">© 2026 Pompa Indo Utama | All rights Reserved</div></div></footer></div>
+<div id="toast"></div>
+<script>
+const WA_ADMIN='6281573960016', DANA_ADMIN='081573960016';
+const DAFTAR_KAT=["SEMUA","SUMUR DANGKAL","SEMI-JET PUMP","JET PUMP SUMUR DALAM","ACCESSORIES","BOOSTER PUMP","MULTISTAGE BOOSTER","SUBMERSIBLE KOLAM & AIR ASIN","SUBMERSIBLE AIR KOTOR","DEEP WELL PUMP"];
+let dataProduk=[],katAktif='SEMUA',produkAktif=null;
+function imgAuto(tipe){let n=tipe.toLowerCase().replace(/\//g,'-').replace(/\*/g,'').replace(/\s/g,'').replace(/[^a-z0-9\-]/g,'-').replace(/-+/g,'-').replace(/^-/,'').replace(/-$/,'');return `images/wasser-${n}.jpg`}
+function tambah(tipe,kat,desc,p1,p2,head,flow,output,extra,pl,srp){
+ let diskon=Math.round((pl-srp)/pl*100);
+ dataProduk.push({id:dataProduk.length+1,nama:tipe,kat,desc,p1,p2,head,flow,output,extra,pl,srp,harga:srp,coret:pl,diskon,gambar:imgAuto(tipe),detail:desc,output2:p2,input:p1,head2:head,kapasitas:flow})
+}
+// PAGE 1 SUMUR DANGKAL
+tambah("PW-121E / PW-121EN","SUMUR DANGKAL","Non Auto","0.33kW","-",30,35,"-","H - Q 35 lpm",681000,579000);
+tambah("PW-125EA / PW-125EAN","SUMUR DANGKAL","Automatic","0.28kW","-",30,35,"-","H - Q 35 lpm",858000,730000);
+tambah("PW-131E","SUMUR DANGKAL","Non Auto","0.33kW","125W",35,24,"-","H 10-25 m - Q 24-10 lpm",865000,736000);
+tambah("PW-129EA","SUMUR DANGKAL","Automatic","0.28kW","125W",32,22,"-","H 10-25 m - Q 22-8 lpm",928000,789000);
+tambah("PW-139EA","SUMUR DANGKAL","Automatic","0.33kW","125W",35,24,"-","H 10-25 m - Q 24-10 lpm",973000,828000);
+tambah("PW-225E","SUMUR DANGKAL","Non Auto","0.59kW","200W",40,37,"-","H 10-30 m - Q 37-15 lpm",1438000,1223000);
+tambah("PW-225EA","SUMUR DANGKAL","Automatic","0.59kW","200W",40,37,"-","H 10-30 m - Q 37-15 lpm",1627000,1383000);
+tambah("PW-133EA","SUMUR DANGKAL","Automatic","0.40kW","125W",28,24,"-","H 10-25 m - Q 24-10 lpm",1312000,1116000);
+// SEMI JET
+tambah("PW-120JET","SEMI-JET PUMP","Body Pump Only","0.48kW","150W",32,41,"-","H 5-20 m - Q 41-13 lpm",1155000,982000);
+tambah("PW-251EA/WT","SEMI-JET PUMP","Complete W/O Tank","0.77kW","250W",50,38,"-","H 10-35 m - Q 38-16 lpm",2115000,1798000);
+tambah("PW-381EA/WT","SEMI-JET PUMP","Complete W/O Tank","0.85kW","400W",50,48,"-","H 10-35 m - Q 48-19 lpm",2352000,2000000);
+// JET PUMP
+tambah("PC-280EA/WT","JET PUMP SUMUR DALAM","Complete W/O Tank","0.66kW","250W",48,53,"-","H 10-30 m - Q 53-14 lpm",2032000,1728000);
+tambah("PC-255EA/WT","JET PUMP SUMUR DALAM","Complete W/O Tank","0.81kW","250W",57,58,"-","H 10-40 m - Q 58-8 lpm",2483000,2111000);
+tambah("PC-380EA/WT","JET PUMP SUMUR DALAM","Complete W/O Tank","0.88kW","400W",58,60,"-","H 10-40 m - Q 60-10 lpm",2903000,2468000);
+tambah("PC-500EA/WT","JET PUMP SUMUR DALAM","Complete W/O Tank","1.71kW","500W",90,61,"-","H 20-60 m - Q 61-18 lpm",4845000,4119000);
+// ACCESSORIES
+tambah("LS-15","ACCESSORIES","Automatic Toren","-","-","-","-","-","Automatic Toren",68000,58000);
+tambah("WPC-01","ACCESSORIES","Automatic Pressure Control","-","-","-","-","-","Starting 1.0-2.5 Bar - Max 16 Bar - 10A",509000,433000);
+tambah("WPC-01P","ACCESSORIES","Automatic Pressure Control W/Plug","-","-","-","-","-","Starting 1.0-2.5 Bar - Max 16 Bar - 10A",509000,433000);
+tambah("WPC-02","ACCESSORIES","Automatic Pressure Control","-","-","-","-","-","Starting 1.2-2.5 Bar - Max 10 Bar - 10A",367000,312000);
+tambah("PT-19L","ACCESSORIES","Pressure Tank 19 liter","-","-","-","-","-","Pressure Tank 19 liter",338000,288000);
+tambah("FS-01","ACCESSORIES","Flow Switch PB-218EA PB-318EA","-","-","-","-","-","Flow Switch",236000,201000);
+tambah("CP-08M","ACCESSORIES","Capacitor 8 Micron","-","-","-","-","-","Capacitor 8 Micron",18000,16000);
+tambah("CP-16M","ACCESSORIES","Capacitor 16 Micron","-","-","-","-","-","Capacitor 16 Micron",25000,22000);
+tambah("CP-20M","ACCESSORIES","Capacitor 20 Micron","-","-","-","-","-","Capacitor 20 Micron",30000,26000);
+tambah("PT-02L","ACCESSORIES","Pressure Tank 2 liter","-","-","-","-","-","Pressure Tank 2 liter",80000,68000);
+tambah("PS-01","ACCESSORIES","Pressure Switch","-","-","-","-","-","Pressure Switch",70000,60000);
+// BOOSTER
+tambah("PB-60EA","BOOSTER PUMP","Manual / Auto","0.11kW","60W",9,30,"-","",997000,848000);
+tambah("PB-169EA","BOOSTER PUMP","Automatic 3 Variable Speed","0.20kW","80-130W",10,40,"-","Head 6-10 m - Q 40-28 lpm",1497000,1273000);
+tambah("PB-218EAN","BOOSTER PUMP","Automatic Flow Switch, base plate, Cover","0.37kW","200W",30,35,"-","",1267000,1077000);
+tambah("PB-168EA / PB-218EAC","BOOSTER PUMP","Automatic Flow Switch, base plate, Cover","0.37kW","200W",30,35,"-","",1184000,1007000);
+tambah("PB-318EA","BOOSTER PUMP","Automatic Flow Switch, base plate, Cover","0.61kW","300W",23,85,"-","",1627000,1383000);
+tambah("PB-328EA","BOOSTER PUMP","Adjustable with Remote Digital cable 30meter","0.59kW","180-380W",32,60,"-","Kabel Remote 30 meter",3600000,3060000);
+tambah("PB-518i","BOOSTER PUMP","Silent Inverter Display Digital","1.14kW","100-550W",45,83,"-","Inverter",5916000,5029000);
+tambah("PB-518IS","BOOSTER PUMP","Booster Pump Inverter","1.14kW","100-550W",42,75,"-","Inverter",4410000,3749000);
+tambah("PB-519IS","BOOSTER PUMP","Booster Pump Inverter","1.21kW","100-750W",45,90,"-","Inverter",4725000,4017000);
+// MULTISTAGE
+tambah("PBMH50-2EA","MULTISTAGE BOOSTER","Automatic 2 impeller stainless","0.48kW","500W",22,50,"-","2 Impeller Stainless",2948000,2506000);
+tambah("PBMH60-4EA","MULTISTAGE BOOSTER","Automatic 4 impeller stainless","0.88kW","900W",40,60,"-","4 Impeller Stainless",4210000,3579000);
+tambah("PBMH90-3EA","MULTISTAGE BOOSTER","Automatic 3 impeller stainless","0.88kW","900W",32,90,"-","3 Impeller Stainless",4210000,3579000);
+tambah("PBMH60-6SS","MULTISTAGE BOOSTER","Manual 6 impeller with body stainless","1.28kW","1200W",58,60,"-","6 Impeller Body Stainless",5355000,4552000);
+tambah("PBMH90-5SS","MULTISTAGE BOOSTER","Manual 5 impeller with body stainless","1.34kW","1300W",52,90,"-","5 Impeller Body Stainless",5040000,4284000);
+tambah("PBMH90-3i","MULTISTAGE BOOSTER","Inverter 3 impeller with body stainless","0.90kW","-",32,90,"-","3 Impeller Body Stainless Inverter",10815000,9193000);
+tambah("PBMH90-4i","MULTISTAGE BOOSTER","Inverter 4 impeller with body stainless","1.10kW","-",43,90,"-","4 Impeller Body Stainless Inverter",11340000,9639000);
+tambah("PBMH120-3i","MULTISTAGE BOOSTER","Inverter 3 impeller with body stainless","1.00kW","-",36,120,"-","3 Impeller Body Stainless Inverter",12075000,10264000);
+tambah("PBMH120-4i","MULTISTAGE BOOSTER","Inverter 4 impeller with body stainless","1.30kW","-",48,120,"-","4 Impeller Body Stainless Inverter",12915000,10978000);
+tambah("PBMH145-3i","MULTISTAGE BOOSTER","Inverter 3 impeller with body stainless","1.25kW","-",37,145,"-","3 Impeller Body Stainless Inverter",13440000,11424000);
+tambah("PBMH145-4i","MULTISTAGE BOOSTER","Inverter 4 impeller with body stainless","1.65kW","-",50,145,"-","4 Impeller Body Stainless Inverter",14490000,12317000);
+// SUBMERSIBLE KOLAM & AIR ASIN
+tambah("WD-80E","SUBMERSIBLE KOLAM & AIR ASIN","Gardening pump non auto","0.11kW","80W",4.5,36,"3/4","",648000,551000);
+tambah("WD-101E","SUBMERSIBLE KOLAM & AIR ASIN","Gardening pump non auto","0.13kW","100W",6,61,"1","",748000,636000);
+tambah("WD-101EA","SUBMERSIBLE KOLAM & AIR ASIN","Gardening pump auto","0.13kW","100W",6,61,"1","",892000,759000);
+tambah("WD-200E","SUBMERSIBLE KOLAM & AIR ASIN","Gardening pump non auto","0.30kW","200W",7,141,"1 1/4","",1086000,924000);
+tambah("WD-200EA","SUBMERSIBLE KOLAM & AIR ASIN","Gardening pump auto","0.30kW","200W",7,141,"1 1/4","",1215000,1033000);
+tambah("SPA-450E","SUBMERSIBLE KOLAM & AIR ASIN","Gardening pump non auto","0.75kW","450W",11,175,"2","",2883000,2451000);
+tambah("SPA-450EA","SUBMERSIBLE KOLAM & AIR ASIN","Gardening pump auto","0.75kW","450W",11,175,"2","",3021000,2568000);
+tambah("PD-180E*","SUBMERSIBLE KOLAM & AIR ASIN","Sea Water partikel 15mm non auto","0.30kW","180W",7,118,"1 1/4","Partikel 15mm",1534000,1304000);
+tambah("PD-180EA*","SUBMERSIBLE KOLAM & AIR ASIN","Sea Water partikel 15mm auto","0.30kW","180W",7,118,"1 1/4","Partikel 15mm",1627000,1383000);
+tambah("PD-201E*","SUBMERSIBLE KOLAM & AIR ASIN","Sea Water partikel 20mm non auto","0.33kW","200W",6.5,122,"1 1/4","Partikel 20mm",1660000,1411000);
+tambah("PD-201EA*","SUBMERSIBLE KOLAM & AIR ASIN","Sea Water partikel 20mm auto","0.33kW","200W",6.5,122,"1 1/4","Partikel 20mm",1820000,1547000);
+// AIR KOTOR SWP
+tambah("SWP-100E","SUBMERSIBLE AIR KOTOR","Dirty Water partikel 15mm non auto","0.2kW","100W",5,80,"1","Partikel 15mm",901000,766000);
+tambah("SWP-100EA","SUBMERSIBLE AIR KOTOR","Dirty Water partikel 15mm auto","0.2kW","100W",5,80,"1","Partikel 15mm",1038000,883000);
+tambah("SWP-180E","SUBMERSIBLE AIR KOTOR","Dirty Water partikel 15mm non auto","0.30kW","180W",7,118,"1 1/4","Partikel 15mm",1367000,1162000);
+tambah("SWP-180EA","SUBMERSIBLE AIR KOTOR","Dirty Water partikel 15mm auto","0.30kW","180W",7,118,"1 1/4","Partikel 15mm",1446000,1230000);
+tambah("SWP-250E","SUBMERSIBLE AIR KOTOR","Dirty Water partikel 35mm non auto","0.42kW","250W",7,184,"1 1/4","Partikel 35mm",2227000,1893000);
+tambah("SWP-250EA","SUBMERSIBLE AIR KOTOR","Dirty Water partikel 35mm auto","0.42kW","250W",7,184,"1 1/4","Partikel 35mm",2463000,2094000);
+tambah("SWP-370E","SUBMERSIBLE AIR KOTOR","Dirty Water partikel 15mm non auto","0.48kW","370W",8,174,"1 1/4","Partikel 15mm",1876000,1595000);
+tambah("SWP-370EA","SUBMERSIBLE AIR KOTOR","Dirty Water partikel 15mm auto","0.48kW","370W",8,174,"1 1/4","Partikel 15mm",2014000,1712000);
+tambah("SWP-402E","SUBMERSIBLE AIR KOTOR","Dirty Water partikel 35mm non auto","0.70kW","400W",9,307,"2","Partikel 35mm",2762000,2348000);
+tambah("SWP-402EA","SUBMERSIBLE AIR KOTOR","Dirty Water partikel 35mm auto","0.70kW","400W",9,307,"2","Partikel 35mm",2988000,2549000);
+tambah("SWP-500E","SUBMERSIBLE AIR KOTOR","Dirty Water partikel 15mm non auto","0.85kW","500W",11,202,"2","Partikel 15mm",2270000,1930000);
+tambah("SWP-500EA","SUBMERSIBLE AIR KOTOR","Dirty Water partikel 15mm auto","0.85kW","500W",11,202,"2","Partikel 15mm",2432000,2068000);
+// PDV & SPA KOTOR
+tambah("PDV-400E","SUBMERSIBLE AIR KOTOR","Dirty Water partikel 10mm non auto","0.66kW","400W",10,203,"2","Partikel 10mm",2594000,2205000);
+tambah("PDV-400EA","SUBMERSIBLE AIR KOTOR","Dirty Water partikel 10mm auto","0.66kW","400W",10,203,"2","Partikel 10mm",2756000,2343000);
+tambah("PDV-750E","SUBMERSIBLE AIR KOTOR","Dirty Water partikel 10mm non auto","1.05kW","750W",11,367,"3","Partikel 10mm",3622000,3079000);
+tambah("PDV-750EA","SUBMERSIBLE AIR KOTOR","Dirty Water partikel 10mm auto","1.05kW","750W",11,367,"3","Partikel 10mm",3892000,3309000);
+tambah("PDV-1100E","SUBMERSIBLE AIR KOTOR","Dirty Water with cutter non auto","1.49kW","1.1kW",10,301,"2","With Cutter",4324000,3676000);
+tambah("PDV-1100EA","SUBMERSIBLE AIR KOTOR","Dirty Water with cutter auto","1.49kW","1.1kW",10,301,"2","With Cutter",4432000,3768000);
+tambah("SPA-550E","SUBMERSIBLE AIR KOTOR","Dirty Water partikel 7mm non auto","0.55kW","500W",12,180,"2","Partikel 7mm",2387000,2029000);
+tambah("SPA-550EA","SUBMERSIBLE AIR KOTOR","Dirty Water partikel 7mm auto","0.55kW","500W",12,180,"2","Partikel 7mm",2499000,2125000);
+// DEEP WELL
+tambah("SD-P205K-1","DEEP WELL PUMP","Dia 2 Inch 0.33HP Impeler 30 Kabel 40m","0.33HP","-",30,28,"1/2","Dia 2 - Impeler 30 - Kabel 40m",2788000,2370000);
+tambah("SD-P206K-1","DEEP WELL PUMP","Dia 2 Inch 0.5HP Impeler 40 Kabel 40m","0.5HP","-",40,28,"1/2","Dia 2 - Impeler 40 - Kabel 40m",3190000,2712000);
+tambah("SD-P2505K-1","DEEP WELL PUMP","Dia 2.5 Inch 0.5HP Impeler 23 Kabel 40m","0.5HP","-",59,45,"1","Dia 2.5 - Impeler 23 - Kabel 40m",3084000,2622000);
+tambah("SD-P303-11K-2","DEEP WELL PUMP","Dia 3 Inch 0.33HP Impeler 11 Kabel 40m","0.33HP","-",44,50,"1","Dia 3 - Impeler 11 - Kabel 40m",2644000,2248000);
+tambah("SD-P305-15K-2","DEEP WELL PUMP","Dia 3 Inch 0.5HP Impeler 15 Kabel 40m","0.5HP","-",62,50,"1","Dia 3 - Impeler 15 - Kabel 40m",2923000,2485000);
+tambah("SD-P307-21K-2","DEEP WELL PUMP","Dia 3 Inch 0.75HP Impeler 21 Kabel 50m","0.75HP","-",86,50,"1","Dia 3 - Impeler 21 - Kabel 50m",3234000,2749000);
+tambah("SD-P310-27K-2","DEEP WELL PUMP","Dia 3 Inch 1HP Impeler 27 Kabel 60m","1HP","-",114,50,"1","Dia 3 - Impeler 27 - Kabel 60m",4176000,3550000);
+tambah("SD-P315-35K-2","DEEP WELL PUMP","Dia 3 Inch 1.5HP Impeler 35 Kabel 60m","1.5HP","-",147,50,"1","Dia 3 - Impeler 35 - Kabel 60m",4939000,4199000);
+tambah("SD-P405K-2","DEEP WELL PUMP","Dia 4 Inch 0.5HP Impeler 5 Kabel 40m","0.5HP","-",33,84,"1 1/2","Dia 4 - Impeler 5 - Kabel 40m",2902000,2467000);
+tambah("SD-P407K-2","DEEP WELL PUMP","Dia 4 Inch 0.75HP Impeler 8 Kabel 40m","0.75HP","-",52,84,"1 1/2","Dia 4 - Impeler 8 - Kabel 40m",3384000,2877000);
+tambah("SD-P410K-2","DEEP WELL PUMP","Dia 4 Inch 1HP Impeler 10 Kabel 60m","1HP","-",65,84,"1 1/2","Dia 4 - Impeler 10 - Kabel 60m",4427000,3763000);
+tambah("SD-P415K-2","DEEP WELL PUMP","Dia 4 Inch 1.5HP Impeler 14 Kabel 60m","1.5HP","-",91,84,"1 1/2","Dia 4 - Impeler 14 - Kabel 60m",5215000,4433000);
+tambah("SD-P420K-3","DEEP WELL PUMP","Dia 4 Inch 2HP Impeler 16 Kabel 60m","2HP","-",101,97,"1 1/2","Dia 4 - Impeler 16 - Kabel 60m",6076000,5165000);
+tambah("SD-P430K-3","DEEP WELL PUMP","Dia 4 Inch 3HP Impeler 24 Kabel 60m","3HP","-",149,97,"1 1/2","Dia 4 - Impeler 24 - Kabel 60m",6852000,5825000);
+tambah("SD-S405K-3","DEEP WELL PUMP","Dia 4 Inch 0.5HP Impeler 6 Kabel 40m","0.5HP","-",34,67,"1 1/2","Dia 4 - Impeler 6 - Kabel 40m",4550000,3868000);
+tambah("SD-S407K-3","DEEP WELL PUMP","Dia 4 Inch 0.75HP Impeler 9 Kabel 40m","0.75HP","-",51,67,"1 1/2","Dia 4 - Impeler 9 - Kabel 40m",5568000,4733000);
+tambah("SD-S410K-3","DEEP WELL PUMP","Dia 4 Inch 1HP Impeler 12 Kabel 60m","1HP","-",69,67,"1 1/2","Dia 4 - Impeler 12 - Kabel 60m",6638000,5643000);
+
+function toggleMode(){document.body.classList.toggle('gelap');let m=document.body.classList.contains('gelap');document.getElementById('iconSiang').style.display=m?'none':'block';document.getElementById('iconMalam').style.display=m?'block':'none';localStorage.setItem('modeGelap',m);toast(m?'Mode Malam Aktif':'Mode Siang Aktif')}
+window.addEventListener('load',function(){if(localStorage.getItem('modeGelap')==='true'){document.body.classList.add('gelap');document.getElementById('iconSiang').style.display='none';document.getElementById('iconMalam').style.display='block'}renderProduk(dataProduk)});
+function toast(p){let t=document.getElementById("toast");t.textContent=p;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2000)}
+function formatRupiah(a){return 'Rp'+Number(a).toLocaleString('id-ID')}
+DAFTAR_KAT.forEach((k,i)=>{document.getElementById("listMenu").innerHTML+=`<div class="kat ${i==0?'aktif':''}" onclick="filterKat('${k}',event)">${k}</div>`});
+function bukaMenu(){document.getElementById("popupMenu").classList.add("aktif");document.getElementById("overlay").classList.add("aktif");document.body.style.overflow="hidden"}
+function tutupMenu(){document.getElementById("popupMenu").classList.remove("aktif");document.getElementById("overlay").classList.remove("aktif");document.body.style.overflow="auto"}
+function bukaInfo(){document.getElementById("popupInfo").classList.add("aktif");document.body.style.overflow="hidden"}
+function tutupInfo(e){if(!e||e.target.id==="popupInfo"){document.getElementById("popupInfo").classList.remove("aktif");document.body.style.overflow="auto"}}
+function bukaSpek(id){produkAktif=dataProduk.find(p=>p.id==id);if(!produkAktif)return;document.getElementById("isiSpekDinamis").innerHTML=`<table class="tabel-spek"><tr><td>Tipe</td><td>${produkAktif.nama}</td></tr><tr><td>Kategori</td><td>${produkAktif.kat}</td></tr><tr><td>Deskripsi</td><td>${produkAktif.desc}</td></tr><tr><td>P1</td><td>${produkAktif.p1}</td></tr><tr><td>P2</td><td>${produkAktif.p2}</td></tr><tr><td>Head Max (m)</td><td>${produkAktif.head}</td></tr><tr><td>Kapasitas (lpm)</td><td>${produkAktif.flow}</td></tr><tr><td>Output (inch)</td><td>${produkAktif.output}</td></tr><tr><td>Info Tambahan</td><td>${produkAktif.extra||'-'}</td></tr><tr><td>Harga Normal</td><td>${formatRupiah(produkAktif.pl)}</td></tr><tr><td>Harga Promo</td><td>${formatRupiah(produkAktif.srp)}</td></tr></table><button class="btn-kembali" onclick="tutupSpek()">Kembali ke produk</button>`;document.getElementById("popupSpek").classList.add("aktif");document.body.style.overflow="hidden"}
+function tutupSpek(e){if(!e||e.target.id==="popupSpek"){document.getElementById("popupSpek").classList.remove("aktif");document.body.style.overflow="auto"}}
+function bukaPesan(id){produkAktif=dataProduk.find(p=>p.id==id);if(!produkAktif)return;document.getElementById("namaProdukPesan").textContent=produkAktif.nama;document.getElementById("hargaProdukPesan").textContent=formatRupiah(produkAktif.harga);document.getElementById("popupPesan").classList.add("aktif");document.body.style.overflow="hidden"}
+function tutupPesan(e){if(!e||e.target.id==="popupPesan"){document.getElementById("popupPesan").classList.remove("aktif");document.body.style.overflow="auto"}}
+function salinDana(){if(navigator.clipboard){navigator.clipboard.writeText(DANA_ADMIN).then(()=>toast('Nomor DANA disalin')).catch(()=>toast('Nomor DANA: '+DANA_ADMIN))}else toast('Nomor DANA: '+DANA_ADMIN)}
+function normalisasiWA(wa){let n=wa.replace(/\D/g,'');if(n.startsWith('0'))n='62'+n.slice(1);if(n.startsWith('8'))n='62'+n;return n}
+function kirimWA(){let nama=document.getElementById("namaPembeli").value.trim();let alamat=document.getElementById("alamatPembeli").value.trim();let waRaw=document.getElementById("waPembeli").value.trim();if(!nama||!alamat||!waRaw){toast("Lengkapi semua data dulu!");return}let wa=normalisasiWA(waRaw);if(wa.length<11||wa.length>15){toast("Nomor WhatsApp tidak valid!");return}let pesan=`Halo Admin Pompa Indo Utama\n\nFORM PEMESAN\n\nNama: ${nama}\nAlamat: ${alamat}\nWA: ${wa}\n\n━━━━━━━━━━\n\nPRODUK: ${produkAktif.nama}\nHarga Promo: ${formatRupiah(produkAktif.harga)}\nHarga Normal: ${formatRupiah(produkAktif.pl)}\n\nPEMBAYARAN DANA: ${DANA_ADMIN}\nOngkir diinformasikan berdasarkan alamat. Terima kasih.`;window.open(`https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(pesan)}`,'_blank');tutupPesan();toast("Pesanan dikirim ke WhatsApp Admin!")}
+function renderProduk(list){let box=document.getElementById("container");if(list.length==0){box.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:50px;color:#999;font-weight:700">Produk tidak ditemukan</div>';return}box.innerHTML=list.map(p=>`<div class="card"><img loading="lazy" decoding="async" src="${p.gambar}" alt="${p.nama}" onerror="this.src='https://via.placeholder.com/240x180/f0f0f0/999?text=${encodeURIComponent(p.nama)}'"><div class="isi-card"><div class="nama">${p.nama}</div><div class="btn-spek" onclick="bukaSpek(${p.id})">Lihat Spesifikasi</div><div class="harga">${formatRupiah(p.harga)}</div><div class="coret">${formatRupiah(p.coret)}</div><div class="lencana">HEMAT ${p.diskon}%</div></div><div class="btn-beli"><button onclick="bukaPesan(${p.id})">Beli Sekarang</button></div></div>`).join('')}
+function filterKat(k,e){katAktif=k;document.querySelectorAll(".kat").forEach(c=>c.classList.remove("aktif"));e.target.classList.add("aktif");cariProduk();tutupMenu();toast('Kategori: '+k)}
+function cariProduk(){let kw=document.getElementById("cari").value.toLowerCase();let list=katAktif==="SEMUA"?dataProduk:dataProduk.filter(p=>p.kat===katAktif);if(kw)list=list.filter(p=>(p.nama+" "+p.desc+" "+p.kat).toLowerCase().includes(kw));renderProduk(list)}
+renderProduk(dataProduk);
+</script>
+</body>
+</html>
